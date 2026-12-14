@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "좌석 선택",
+  "version": "1.14.1",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "좌석 선택",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://ticket.melon.com/*"
+  ],
+  "content_scripts": [
+    {
+      "run_at": "document_end",
+      "matches": [
+        "https://ticket.melon.com/performance/*"
+      ],
+      "js": [
+        "booking-page.js"
+      ],
+      "world": "MAIN"
+    },
+    {
+      "run_at": "document_end",
+      "matches": [
+        "https://ticket.melon.com/performance/*"
+      ],
+      "js": [
+        "booking-config.js"
+      ]
+    },
+    {
+      "run_at": "document_end",
+      "matches": [
+        "https://ticket.melon.com/reservation/popup/onestop.htm*"
+      ],
+      "js": [
+        "area-priorities.js",
+        "seat-selection.js",
+        "panel.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://ticket.melon.com/*"
+      ],
+      "js": [
+        "seat-alert.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
